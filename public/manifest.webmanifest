@@ -1,0 +1,9 @@
+{
+  "name": "AMP",
+  "short_name": "AMP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f20",
+  "theme_color": "#0a0f20",
+  "icons": []
+}

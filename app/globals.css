@@ -1,0 +1,478 @@
+:root {
+    --bg: #0a0f20;
+    --panel: #0f1428;
+    --panel-2: #121936;
+    --text: #eef2ff;
+    --muted: #a6b0d4;
+    --accent1: #6EE7FF;
+    --accent2: #9B87F5;
+    --accent3: #00FFA3;
+    --radius: 16px;
+}
+
+/* -------- Base -------- */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: radial-gradient(1200px 700px at 10% -10%, #152047 0%, #0a0f20 40%, #0a0f20 100%);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 8px 12px;
+}
+
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* -------- Full-width Topbar -------- */
+.topbar-bleed {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .03));
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    /* compact height */
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.tb-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tb-center {
+    display: flex;
+    justify-content: center;
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* Status pills */
+.pill {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.pill.ok {
+    background: rgba(0, 255, 163, .12);
+    border-color: rgba(0, 255, 163, .35);
+}
+
+/* Powered-by badge (compact support) */
+.powered {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .06);
+}
+
+.powered.compact {
+    font-size: 11px;
+    padding: 4px 8px;
+}
+
+/* --- Bottom Dock --- */
+.dock-wrap {
+    position: sticky;
+    bottom: 0;
+    padding: 14px;
+}
+
+.dock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #0f1428, #0b1123);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 18px;
+    padding: 10px 14px;
+}
+
+.dock a {
+    color: var(--text);
+    text-decoration: none;
+    opacity: .92;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: box-shadow .15s ease, opacity .15s ease, transform .15s ease;
+}
+
+.dock a:hover {
+    opacity: 1;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .10) inset,
+        0 0 14px rgba(155, 135, 245, .18);
+    transform: translateY(-1px);
+}
+
+.dock a.active {
+    background: linear-gradient(90deg, var(--accent2), var(--accent1));
+    color: #0b0f1a;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .18) inset,
+        0 0 22px rgba(110, 231, 255, .35);
+}
+
+/* -------- Layout grid & cards -------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.card {
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.card svg {
+    overflow: visible;
+}
+
+/* help some browsers paint SVG */
+
+.section-title {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .3px;
+    opacity: .95;
+    margin: 6px 0 8px;
+}
+
+.kpi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.kpi h3 {
+    margin: 0;
+    font-size: 12px;
+    opacity: .9;
+}
+
+.kpi .delta,
+.kpi .badge {
+    font-size: 11px;
+}
+
+.kpi .badge {
+    padding: 2px 6px;
+}
+
+.badge {
+    font-size: 12px;
+    color: var(--text);
+    opacity: .85;
+    border: 1px solid rgba(255, 255, 255, .14);
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.value {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+/* Generic inputs (outside AskBar) */
+input {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 10px 12px;
+    min-width: 320px;
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+/* -------- Ask AMP bar (single, compact) -------- */
+.askbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 10px;
+    padding: 6px 6px;
+}
+
+.askbar input {
+    all: unset;
+    color: var(--text);
+    padding: 6px 8px;
+    min-width: 220px;
+    flex: 1;
+}
+
+.askbar button {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent2), var(--accent1));
+    color: #0b0f1a;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(155, 135, 245, .25);
+}
+
+.askbar button:hover {
+    filter: brightness(1.06);
+}
+
+.askbar.sm {
+    padding: 4px 6px;
+}
+
+.askbar.sm input {
+    min-width: 180px;
+    padding: 5px 8px;
+}
+
+.askbar.sm button {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+/* -------- Data Hub (uploads & table) -------- */
+.dropzone {
+    border: 1px dashed rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .03);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dropzone.drag {
+    background: rgba(155, 135, 245, .08);
+    border-color: var(--accent2);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.actions button.primary {
+    background: linear-gradient(90deg, var(--accent2), var(--accent1));
+    color: #0b0f1a;
+    font-weight: 800;
+}
+
+.tablewrap {
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+}
+
+.tablewrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tablewrap th,
+.tablewrap td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.tablewrap tr:hover td {
+    background: rgba(255, 255, 255, .03);
+}
+
+.tablewrap input {
+    min-width: auto;
+    width: 100%;
+    padding: 6px 8px;
+}
+
+.filegrid {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 8px;
+    align-items: center;
+}
+
+.badge-ok {
+    background: rgba(0, 255, 163, .12);
+    border: 1px solid rgba(0, 255, 163, .4);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.badge-warn {
+    background: rgba(255, 184, 0, .12);
+    border: 1px solid rgba(255, 184, 0, .4);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* containers */
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 8px 12px;
+}
+
+/* top bar wrapper so background reaches edges */
+.topbar-bleed {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 8px 0;
+}
+
+/* bottom dock */
+.dock-wrap {
+    position: sticky;
+    bottom: 0;
+    padding: 14px;
+}
+
+.dock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #0f1428, #0b1123);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 18px;
+    padding: 10px 14px;
+}
+
+.dock a {
+    color: var(--text);
+    text-decoration: none;
+    opacity: .92;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: box-shadow .15s ease, opacity .15s ease, transform .15s ease;
+}
+
+.dock a:hover {
+    opacity: 1;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .10) inset,
+        0 0 14px rgba(155, 135, 245, .18);
+    transform: translateY(-1px);
+}
+
+.dock a.active {
+    background: linear-gradient(90deg, var(--accent2), var(--accent1));
+    color: #0b0f1a;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .18) inset,
+        0 0 22px rgba(110, 231, 255, .35);
+}
+
+:root {
+    --topbar-h: 64px;
+    /* visual height of your topbar area */
+    --dock-h: 72px;
+    /* visual height of the dock (including outer padding) */
+}
+
+/* No full-page scrolling; we control inner content height */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* The page content gets exactly the leftover viewport height */
+.page-fit {
+    /* 24px ≈ breathing space between sections; tweak as you like */
+    height: calc(100dvh - var(--topbar-h) - var(--dock-h) - 24px);
+    overflow: auto;
+    /* only inner content scrolls if needed */
+    padding-bottom: 8px;
+    /* small gap above dock */
+}
+
+/* Fixed dock centered on the page */
+.dock-fixed {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    z-index: 60;
+    pointer-events: none;
+    /* avoid blocking clicks outside the dock */
+}
+
+.dock-fixed .container {
+    pointer-events: auto;
+    /* re-enable interaction inside the dock */
+}
+
+.dock {
+    max-width: 1220px;
+    /* matches your container */
+    margin: 0 auto;
+}
+
+/* Optional: ensure topbar sits at the very top without gaps */
+.topbar-bleed {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 8px 0;
+    background: linear-gradient(180deg, rgba(10, 15, 32, 0.85), rgba(10, 15, 32, 0.40));
+    backdrop-filter: blur(10px);
+}
